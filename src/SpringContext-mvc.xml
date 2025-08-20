@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Spring配置文件的根元素，用于定义Spring管理的Bean -->
+<beans
+
+        xmlns="http://www.springframework.org/schema/beans"
+
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+        xmlns:context="http://www.springframework.org/schema/context"
+
+        xsi:schemaLocation="
+        http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- 1. 组件扫描配置（context命名空间的核心功能之一） -->
+    <!-- 扫描指定包下所有带注解的类（如@Controller、@Service、@Component等），自动注册为Spring Bean -->
+    <context:component-scan base-package="com.fhedu.web"/>
+    <!-- 说明：base-package指定扫描的包路径，多个包用逗号分隔；扫描后Spring会自动管理这些类的实例 -->
+
+    <!-- 2. （可选）加载外部属性文件（如数据库配置、系统参数等） -->
+    <!-- <context:property-placeholder location="classpath:db.properties" /> -->
+    <!-- 说明：加载类路径下的db.properties文件，后续可通过${key}引用文件中的配置（如数据库url、用户名等） -->
+
+    <!-- 3. （Spring MVC常用）配置视图解析器（解析Controller返回的视图名，映射到实际页面） -->
+    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <!-- 视图前缀：指定页面存放的目录（如/WEB-INF/pages/） -->
+        <!--视图文件 /WEB-INF/pages/+return login_OK~+ .jsp-->
+        <property name="prefix" value="/WEB-INF/pages/"/>
+        <!-- 视图后缀：指定页面的扩展名（如.jsp） -->
+        <property name="suffix" value=".jsp"/>
+        <!-- 示例：若Controller返回"index"，则实际映射到/WEB-INF/views/index.jsp -->
+    </bean>
+
+    <!-- 4. （可选）手动定义Bean（当类无法通过注解扫描时，手动配置） -->
+    <!-- <bean id="userService" class="com.example.service.UserServiceImpl">
+        <property name="userDao" ref="userDao" /> 配置属性依赖（setter注入）
+    </bean> -->
+
+</beans>
